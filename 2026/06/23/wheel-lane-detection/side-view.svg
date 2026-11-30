@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400" font-family="Arial, sans-serif">
+  <defs>
+    <marker id="sv-arr-e" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0,0 8,3 0,6" fill="#2980b9"/>
+    </marker>
+    <marker id="sv-arr-s" markerWidth="8" markerHeight="6" refX="0" refY="3" orient="auto-start-reverse">
+      <polygon points="0,0 8,3 0,6" fill="#2980b9"/>
+    </marker>
+    <marker id="sv-arr-gray-e" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0,0 8,3 0,6" fill="#555"/>
+    </marker>
+    <marker id="sv-arr-gray-s" markerWidth="8" markerHeight="6" refX="0" refY="3" orient="auto-start-reverse">
+      <polygon points="0,0 8,3 0,6" fill="#555"/>
+    </marker>
+    <marker id="sv-arr-orange" markerWidth="9" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0,0 9,3.5 0,7" fill="#e65c17"/>
+    </marker>
+  </defs>
+
+  <!--
+    侧视图（从左侧看，x轴向右=车前方，y轴向上）
+    坐标原点取 E 正下方地面点，设为 SVG (130, 340)
+    比例尺：90px/m
+    E (0, 1.3m)  → SVG (130, 223)
+    P (0.554m, 0.9m) → SVG (180, 259)  [k*D_fw, H_p]
+    C (1.8m, 0)  → SVG (292, 340)  [D_fw, ground]
+    直角辅助点 Q → SVG (130, 259)  [E 正下方的 H_p 高度处]
+  -->
+
+  <!-- 白色背景 -->
+  <rect width="600" height="400" fill="white" rx="6"/>
+
+  <!-- 地面 -->
+  <line x1="30" y1="340" x2="560" y2="340" stroke="#888" stroke-width="2.5"/>
+  <text x="564" y="345" font-size="12" fill="#888">地面</text>
+
+  <!-- ===== 车身侧视轮廓 ===== -->
+  <!-- 车身主体 box -->
+  <rect x="88" y="210" width="204" height="128" rx="5"
+        fill="#5b8cbf" fill-opacity="0.55" stroke="#3a6da0" stroke-width="1.5"/>
+  <!-- 引擎盖面（水平线在 H_p 高度，延伸到前轮位置）-->
+  <line x1="174" y1="259" x2="290" y2="259" stroke="#3a6da0" stroke-width="2"/>
+  <!-- 挡风玻璃（斜线）-->
+  <line x1="88" y1="210" x2="174" y2="259" stroke="#3a6da0" stroke-width="1.8"/>
+  <!-- 引擎盖面标注 -->
+  <text x="200" y="253" font-size="11" fill="#2c5f8a">引擎盖面（高度 H<tspan baseline-shift="sub" font-size="8">p</tspan>）</text>
+  <!-- 车轮（侧视圆形）-->
+  <circle cx="292" cy="340" r="14" fill="#333" stroke="#555" stroke-width="1.5"/>
+  <circle cx="292" cy="340" r="7" fill="#777"/>
+  <!-- 左后轮 -->
+  <circle cx="95"  cy="340" r="14" fill="#333" stroke="#555" stroke-width="1.5"/>
+  <circle cx="95"  cy="340" r="7"  fill="#777"/>
+
+  <!-- ===== 橙色相似三角形 ===== -->
+  <!-- 大三角形：E(130,223) — E_ground(130,340) — C(292,340) -->
+  <polygon points="130,223 130,340 292,340"
+    fill="rgba(255,140,0,0.14)" stroke="darkorange" stroke-width="2.2" stroke-linejoin="round"/>
+  <!-- 直角标 大三角 @ (130,340) -->
+  <rect x="130" y="327" width="13" height="13" fill="none" stroke="darkorange" stroke-width="1.5"/>
+
+  <!-- 小三角形：E(130,223) — Q(130,259) — P(180,259) -->
+  <polygon points="130,223 130,259 180,259"
+    fill="rgba(255,140,0,0.28)" stroke="darkorange" stroke-width="2.2" stroke-linejoin="round"/>
+  <!-- 直角标 小三角 @ (130,259) -->
+  <rect x="130" y="246" width="13" height="13" fill="none" stroke="darkorange" stroke-width="1.5"/>
+
+  <!-- 视线（E→C，虚线延伸） -->
+  <line x1="80" y1="196" x2="310" y2="355"
+        stroke="#e74c3c" stroke-width="1.6" stroke-dasharray="9,5" opacity="0.55"/>
+
+  <!-- 视线实线段（E→C，过P）-->
+  <line x1="130" y1="223" x2="292" y2="340"
+        stroke="#e65c17" stroke-width="2.5" stroke-linecap="round"
+        marker-end="url(#sv-arr-orange)"/>
+
+  <!-- 辅助竖虚线 -->
+  <line x1="130" y1="223" x2="130" y2="340" stroke="#ddd" stroke-width="1" stroke-dasharray="5,4"/>
+  <line x1="180" y1="259" x2="180" y2="340" stroke="#ddd" stroke-width="1" stroke-dasharray="5,4"/>
+  <line x1="292" y1="259" x2="292" y2="340" stroke="#ddd" stroke-width="1" stroke-dasharray="5,4"/>
+
+  <!-- ===== 关键点 ===== -->
+  <!-- E 眼睛 -->
+  <circle cx="130" cy="223" r="6" fill="#c0392b" stroke="white" stroke-width="2"/>
+  <!-- P 参考点（在引擎盖面上）-->
+  <circle cx="180" cy="259" r="6" fill="#2980b9" stroke="white" stroke-width="2"/>
+  <!-- C 接地点（前轮位置）-->
+  <circle cx="292" cy="340" r="6" fill="#8e44ad" stroke="white" stroke-width="2"/>
+  <!-- E_ground -->
+  <circle cx="130" cy="340" r="4.5" fill="#666"/>
+  <!-- Q 辅助点 -->
+  <circle cx="130" cy="259" r="3.5" fill="#aaa"/>
+
+  <!-- 点标签 -->
+  <text x="110" y="220" font-size="18" font-weight="bold" fill="#c0392b" font-family="serif">E</text>
+  <text x="186" y="256" font-size="18" font-weight="bold" fill="#2980b9" font-family="serif">P</text>
+  <text x="298" y="337" font-size="18" font-weight="bold" fill="#8e44ad" font-family="serif">C</text>
+  <text x="122" y="358" font-size="14" fill="#666">E'</text>
+
+  <!-- ===== 高度标注 H_e ===== -->
+  <line x1="50" y1="223" x2="50" y2="340"
+        stroke="#2980b9" stroke-width="1.6"
+        marker-start="url(#sv-arr-s)" marker-end="url(#sv-arr-e)"/>
+  <line x1="46" y1="223" x2="130" y2="223" stroke="#2980b9" stroke-width="0.8" stroke-dasharray="4,3"/>
+  <line x1="46" y1="340" x2="130" y2="340" stroke="#2980b9" stroke-width="0.8" stroke-dasharray="4,3"/>
+  <text x="18" y="287" font-size="15" font-style="italic" fill="#2980b9">H<tspan baseline-shift="sub" font-size="10" font-style="normal">e</tspan></text>
+  <text x="10" y="304" font-size="12" fill="#2980b9">=1.5m</text>
+
+  <!-- ===== 高度标注 H_p ===== -->
+  <line x1="75" y1="259" x2="75" y2="340"
+        stroke="#2980b9" stroke-width="1.6"
+        marker-start="url(#sv-arr-s)" marker-end="url(#sv-arr-e)"/>
+  <line x1="71" y1="259" x2="130" y2="259" stroke="#2980b9" stroke-width="0.8" stroke-dasharray="4,3"/>
+  <text x="56" y="305" font-size="15" font-style="italic" fill="#2980b9">H<tspan baseline-shift="sub" font-size="10" font-style="normal">p</tspan></text>
+  <text x="44" y="321" font-size="12" fill="#2980b9">=1.2m</text>
+
+  <!-- ===== 高度差 H_e - H_p 标注 ===== -->
+  <line x1="105" y1="223" x2="105" y2="259"
+        stroke="#e67e22" stroke-width="1.4"
+        marker-start="url(#sv-arr-s)" marker-end="url(#sv-arr-e)"/>
+  <text x="108" y="245" font-size="11" fill="#e67e22">H<tspan baseline-shift="sub" font-size="8">e</tspan>−H<tspan baseline-shift="sub" font-size="8">p</tspan></text>
+
+  <!-- ===== D_fw 标注（底部）===== -->
+  <line x1="130" y1="366" x2="292" y2="366"
+        stroke="#555" stroke-width="1.6"
+        marker-start="url(#sv-arr-gray-s)" marker-end="url(#sv-arr-gray-e)"/>
+  <line x1="130" y1="340" x2="130" y2="371" stroke="#555" stroke-width="0.8" stroke-dasharray="4,3"/>
+  <line x1="292" y1="340" x2="292" y2="371" stroke="#555" stroke-width="0.8" stroke-dasharray="4,3"/>
+  <text x="186" y="382" font-size="14" font-style="italic" fill="#555">D<tspan baseline-shift="sub" font-size="9" font-style="normal">fw</tspan><tspan font-size="12" font-style="normal"> = 1.6 m</tspan></text>
+
+  <!-- ===== P_x = k·D_fw 标注（稍高一层）===== -->
+  <line x1="130" y1="356" x2="180" y2="356"
+        stroke="#e65c17" stroke-width="1.4"
+        marker-start="url(#sv-arr-gray-s)" marker-end="url(#sv-arr-gray-e)"/>
+  <line x1="180" y1="340" x2="180" y2="361" stroke="#e65c17" stroke-width="0.8" stroke-dasharray="4,3"/>
+  <text x="134" y="351" font-size="10" fill="#e65c17">k·D<tspan baseline-shift="sub" font-size="8">fw</tspan> = P<tspan baseline-shift="sub" font-size="8">x</tspan></text>
+
+  <!-- ===== 公式框（右上）===== -->
+  <rect x="360" y="50" width="218" height="130" rx="6"
+        fill="#fffbe6" stroke="#f5c842" stroke-width="1.5"/>
+  <text x="374" y="72" font-size="13" font-weight="bold" fill="#333">逆向求参考点公式</text>
+
+  <text x="374" y="95" font-size="13" fill="#555">k = <tspan font-style="italic" fill="#e67e22">(H</tspan><tspan baseline-shift="sub" font-size="9" fill="#e67e22">e</tspan><tspan font-style="italic" fill="#e67e22"> − H</tspan><tspan baseline-shift="sub" font-size="9" fill="#e67e22">p</tspan><tspan>) / H</tspan><tspan baseline-shift="sub" font-size="9">e</tspan></text>
+
+  <text x="374" y="120" font-size="13" fill="#555"><tspan fill="#2980b9">P</tspan><tspan baseline-shift="sub" font-size="9" fill="#2980b9">x</tspan> = k · D<tspan baseline-shift="sub" font-size="9">fw</tspan><tspan fill="#888">（前后）</tspan></text>
+
+  <text x="374" y="145" font-size="13" fill="#555"><tspan fill="#2980b9">P</tspan><tspan baseline-shift="sub" font-size="9" fill="#2980b9">z</tspan> = k · W<tspan baseline-shift="sub" font-size="9">ew</tspan><tspan fill="#888">（横向）</tspan></text>
+
+  <text x="374" y="170" font-size="12" fill="#e67e22">（相似三角形推导，见左图）</text>
+
+  <!-- ===== 相似三角形标注 ===== -->
+  <!-- 小三角边 (H_e-H_p) 和 k·D_fw 组成 k 比值 -->
+  <!-- 标注在小三角附近 -->
+  <text x="152" y="236" font-size="10" fill="darkorange">比值相同</text>
+  <path d="M 175,238 Q 182,248 168,254" fill="none" stroke="darkorange" stroke-width="1.2"
+        marker-end="url(#sv-arr-orange)"/>
+
+  <!-- 标题 -->
+  <text x="300" y="24" font-size="14" font-weight="bold" fill="#333" text-anchor="middle">侧视图：相似三角形推导参考点位置</text>
+</svg>
